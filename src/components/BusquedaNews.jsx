@@ -1,0 +1,79 @@
+import { useState, useEffect } from "react";
+import SearchBar from "./SearchBar";
+import SectionHeader from "./SectionHeader";
+import useSeo from "../seo/useSeo";
+import NewsList from "./NewsList";
+import EstadoCarga from "./EstadoCarga";
+import { getNoticias } from "../services/espn";
+import { guardarEnLocal, obtenerDeLocal } from "../utils/localStorage";
+import { mostrarMensaje } from "../utils/alerts";
+import { MENSAJES } from "../utils/messages";
+
+export default function BusquedaNoticias() {
+  useSeo({ title: "NBA News: noticias, resultados y equipos de la NBA", description: "Las últimas noticias de la NBA en español, resultados del día y ficha de los 30 equipos.", path: "/" });
+  const [busqueda, setBusqueda] = useState("");
+  const [historial, setHistorial] = useState([]);
+  const [noticias, setNoticias] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(false);
+
+  const cargar = () => {
+    setCargando(true);
+    setError(false);
+    getNoticias()
+      .then(setNoticias)
+      .catch(() => setError(true))
+      .finally(() => setCargando(false));
+  };
+
+  useEffect(cargar, []);
+
+  useEffect(() => {
+    const guardado = obtenerDeLocal("historial");
+    if (guardado) setHistorial(JSON.parse(guardado));
+  }, []);
+
+  useEffect(() => {
+    if (busqueda.trim()) guardarEnLocal("busqueda", busqueda);
+  }, [busqueda]);
+
+  const agregarABusquedas = (nuevo) => {
+    if (!nuevo) {
+      mostrarMensaje(MENSAJES.camposObligatorios, "error");
+      return;
+    }
+    if (historial.includes(nuevo)) {
+      mostrarMensaje("La búsqueda ya está en el historial", "info");
+      return;
+    }
+    const nuevoHistorial = [nuevo, ...historial].slice(0, 5);
+    setHistorial(nuevoHistorial);
+    guardarEnLocal("historial", JSON.stringify(nuevoHistorial));
+  };
+
+  const limpiarHistorial = () => {
+    setHistorial([]);
+    guardarEnLocal("historial", JSON.stringify([]));
+  };
+
+  const noticiasFiltradas = noticias.filter((n) =>
+    n.title.toLowerCase().includes(busqueda.toLowerCase())
+  );
+
+  return (
+    <>
+      <SectionHeader title="Noticias" subtitle="Lo último de la NBA" />
+      <SearchBar
+        busqueda={busqueda}
+        setBusqueda={setBusqueda}
+        historial={historial}
+        onSeleccionarBusqueda={setBusqueda}
+        onNuevaBusqueda={agregarABusquedas}
+        onLimpiarHistorial={limpiarHistorial}
+      />
+      <EstadoCarga cargando={cargando} error={error} onReintentar={cargar} alto={300}>
+        <NewsList noticias={noticiasFiltradas} />
+      </EstadoCarga>
+    </>
+  );
+}
