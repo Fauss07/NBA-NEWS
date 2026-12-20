@@ -17,7 +17,8 @@ export async function getNoticias() {
       url: a.links.web.href,
       urlToImage: a.images?.[0]?.url,
       publishedAt: a.published,
-      source: { name: "ESPN" }
+      source: { name: "ESPN" },
+      lang: "en" // la fuente publica en inglés
     }));
 }
 

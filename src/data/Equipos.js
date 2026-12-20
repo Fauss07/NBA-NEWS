@@ -7,8 +7,10 @@ const equipos = [
     "conferencia": "Este",
     "division": "Atlantic",
     "color": "#2FA866",
-    "logo": "/icons/celtics.png",
-    "descripcion": "Máximo campeón de la NBA junto con los Lakers."
+    "logo": "/icons/celtics.webp",
+    "descripcion": "Una de las franquicias más laureadas de la NBA.",
+    "fundacion": 1946,
+    "historia": "Fundados en 1946 como parte de la liga que luego se convertiría en la NBA. Boston es su sede desde el primer día."
   },
   {
     "nombre": "Brooklyn Nets",
@@ -18,7 +20,9 @@ const equipos = [
     "division": "Atlantic",
     "color": "#B8BCC4",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Nacieron en 1967 como New Jersey Americans, en la liga ABA. Pasaron por Nueva York y Nueva Jersey antes de instalarse en Brooklyn en 2012."
   },
   {
     "nombre": "New York Knicks",
@@ -28,7 +32,9 @@ const equipos = [
     "division": "Atlantic",
     "color": "#F58426",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1946,
+    "historia": "Uno de los equipos originales de la liga, fundado en 1946. Juegan en Nueva York desde su primera temporada."
   },
   {
     "nombre": "Philadelphia 76ers",
@@ -38,7 +44,9 @@ const equipos = [
     "division": "Atlantic",
     "color": "#2D8FE0",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1946,
+    "historia": "Comenzaron en 1946 como Syracuse Nationals. Se mudaron a Filadelfia en 1963 y adoptaron el nombre 76ers."
   },
   {
     "nombre": "Toronto Raptors",
@@ -48,7 +56,9 @@ const equipos = [
     "division": "Atlantic",
     "color": "#E03A5C",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1995,
+    "historia": "Equipo de expansión que debutó en 1995. Es la única franquicia de la NBA con sede en Canadá."
   },
   {
     "nombre": "Chicago Bulls",
@@ -57,8 +67,10 @@ const equipos = [
     "conferencia": "Este",
     "division": "Central",
     "color": "#E0334F",
-    "logo": "/icons/bulls.png",
-    "descripcion": "El equipo que dominó los años 90 con Michael Jordan."
+    "logo": "/icons/bulls.webp",
+    "descripcion": "El equipo que dominó los años 90 con Michael Jordan.",
+    "fundacion": 1966,
+    "historia": "Se fundaron en 1966 como equipo de expansión de la NBA. Chicago ha sido su sede desde entonces."
   },
   {
     "nombre": "Cleveland Cavaliers",
@@ -68,7 +80,9 @@ const equipos = [
     "division": "Central",
     "color": "#B5334F",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1970,
+    "historia": "Debutaron en 1970 como equipo de expansión. Cleveland es su sede desde su fundación."
   },
   {
     "nombre": "Detroit Pistons",
@@ -78,7 +92,9 @@ const equipos = [
     "division": "Central",
     "color": "#E0334F",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1941,
+    "historia": "Su historia comienza en 1941 en Fort Wayne, Indiana. Se mudaron a Detroit en 1957."
   },
   {
     "nombre": "Indiana Pacers",
@@ -88,7 +104,9 @@ const equipos = [
     "division": "Central",
     "color": "#FDBB30",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Se fundaron en 1967 en la liga ABA y se incorporaron a la NBA en 1976. Indianápolis es su casa desde el origen."
   },
   {
     "nombre": "Milwaukee Bucks",
@@ -98,7 +116,9 @@ const equipos = [
     "division": "Central",
     "color": "#2FA866",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1968,
+    "historia": "Comenzaron a jugar en 1968 como equipo de expansión, con sede en Milwaukee."
   },
   {
     "nombre": "Atlanta Hawks",
@@ -108,7 +128,9 @@ const equipos = [
     "division": "Southeast",
     "color": "#E85A5E",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1946,
+    "historia": "Surgieron en 1946 como Tri-Cities Blackhawks. Pasaron por Milwaukee y San Luis antes de instalarse en Atlanta en 1968."
   },
   {
     "nombre": "Charlotte Hornets",
@@ -118,7 +140,9 @@ const equipos = [
     "division": "Southeast",
     "color": "#1FA3BF",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1988,
+    "historia": "Charlotte tiene equipo en la NBA desde 1988. La franquicia actual tiene su identidad ligada al nombre Hornets."
   },
   {
     "nombre": "Miami Heat",
@@ -128,7 +152,9 @@ const equipos = [
     "division": "Southeast",
     "color": "#C8304F",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1988,
+    "historia": "Debutaron en 1988 como equipo de expansión. Miami es su sede desde entonces."
   },
   {
     "nombre": "Orlando Magic",
@@ -138,7 +164,9 @@ const equipos = [
     "division": "Southeast",
     "color": "#2D8FE0",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1989,
+    "historia": "Comenzaron a jugar en 1989 como equipo de expansión, con sede en Orlando."
   },
   {
     "nombre": "Washington Wizards",
@@ -148,7 +176,9 @@ const equipos = [
     "division": "Southeast",
     "color": "#E5445E",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1961,
+    "historia": "Se fundaron en 1961 como Chicago Packers. Cambiaron varias veces de ciudad y de nombre antes de convertirse en los Wizards de Washington."
   },
   {
     "nombre": "Denver Nuggets",
@@ -158,7 +188,9 @@ const equipos = [
     "division": "Northwest",
     "color": "#FEC524",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Nacieron en 1967 como Denver Rockets, en la ABA, y se sumaron a la NBA en 1976."
   },
   {
     "nombre": "Minnesota Timberwolves",
@@ -168,7 +200,9 @@ const equipos = [
     "division": "Northwest",
     "color": "#3C8AC4",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1989,
+    "historia": "Debutaron en 1989 como equipo de expansión con sede en Minneapolis."
   },
   {
     "nombre": "Oklahoma City Thunder",
@@ -178,7 +212,9 @@ const equipos = [
     "division": "Northwest",
     "color": "#2D9BE0",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Comenzaron en 1967 como Seattle SuperSonics. Se mudaron a Oklahoma City en 2008 y adoptaron el nombre Thunder."
   },
   {
     "nombre": "Portland Trail Blazers",
@@ -188,7 +224,9 @@ const equipos = [
     "division": "Northwest",
     "color": "#E85A5E",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1970,
+    "historia": "Se fundaron en 1970 como equipo de expansión. Portland es su sede desde el principio."
   },
   {
     "nombre": "Utah Jazz",
@@ -198,7 +236,9 @@ const equipos = [
     "division": "Northwest",
     "color": "#F9A01B",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1974,
+    "historia": "Nacieron en 1974 en Nueva Orleans. Se mudaron a Utah en 1979 y conservaron el nombre Jazz."
   },
   {
     "nombre": "Golden State Warriors",
@@ -207,8 +247,10 @@ const equipos = [
     "conferencia": "Oeste",
     "division": "Pacific",
     "color": "#FFC72C",
-    "logo": "/icons/warroris2-removebg-preview.png",
-    "descripcion": "Famosos por su estilo de juego rápido y letal desde el triple."
+    "logo": "/icons/warriors.webp",
+    "descripcion": "Famosos por su estilo de juego rápido y letal desde el triple.",
+    "fundacion": 1946,
+    "historia": "Uno de los equipos originales, fundado en 1946 como Philadelphia Warriors. Se mudaron a San Francisco en 1962 y luego pasaron a llamarse Golden State."
   },
   {
     "nombre": "LA Clippers",
@@ -218,7 +260,9 @@ const equipos = [
     "division": "Pacific",
     "color": "#E0334F",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1970,
+    "historia": "Comenzaron en 1970 como Buffalo Braves. Pasaron por San Diego y se instalaron en Los Ángeles en 1984."
   },
   {
     "nombre": "Los Angeles Lakers",
@@ -227,8 +271,10 @@ const equipos = [
     "conferencia": "Oeste",
     "division": "Pacific",
     "color": "#A87BE0",
-    "logo": "/icons/lakers2.png",
-    "descripcion": "Uno de los equipos más emblemáticos de la NBA."
+    "logo": "/icons/lakers.webp",
+    "descripcion": "Uno de los equipos más emblemáticos de la NBA.",
+    "fundacion": 1947,
+    "historia": "Surgieron en 1947 en Minneapolis, de ahí el nombre Lakers (lagos). Se mudaron a Los Ángeles en 1960."
   },
   {
     "nombre": "Phoenix Suns",
@@ -238,7 +284,9 @@ const equipos = [
     "division": "Pacific",
     "color": "#F57A3A",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1968,
+    "historia": "Debutaron en 1968 como equipo de expansión, con sede en Phoenix."
   },
   {
     "nombre": "Sacramento Kings",
@@ -248,7 +296,9 @@ const equipos = [
     "division": "Pacific",
     "color": "#9B6BD6",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1923,
+    "historia": "Sus orígenes se remontan a 1923 como Rochester Royals. Pasaron por Cincinnati y Kansas City antes de llegar a Sacramento en 1985."
   },
   {
     "nombre": "Dallas Mavericks",
@@ -258,7 +308,9 @@ const equipos = [
     "division": "Southwest",
     "color": "#3C8AE0",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1980,
+    "historia": "Comenzaron a jugar en 1980 como equipo de expansión, con sede en Dallas."
   },
   {
     "nombre": "Houston Rockets",
@@ -268,7 +320,9 @@ const equipos = [
     "division": "Southwest",
     "color": "#E0334F",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Nacieron en 1967 como San Diego Rockets. Se mudaron a Houston en 1971."
   },
   {
     "nombre": "Memphis Grizzlies",
@@ -278,7 +332,9 @@ const equipos = [
     "division": "Southwest",
     "color": "#7E93C2",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1995,
+    "historia": "Debutaron en 1995 como Vancouver Grizzlies y se trasladaron a Memphis en 2001."
   },
   {
     "nombre": "New Orleans Pelicans",
@@ -288,7 +344,9 @@ const equipos = [
     "division": "Southwest",
     "color": "#C8A15A",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 2002,
+    "historia": "La franquicia juega en Nueva Orleans desde 2002. Adoptó el nombre Pelicans en 2013."
   },
   {
     "nombre": "San Antonio Spurs",
@@ -298,7 +356,9 @@ const equipos = [
     "division": "Southwest",
     "color": "#C4CED4",
     "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-    "descripcion": ""
+    "descripcion": "",
+    "fundacion": 1967,
+    "historia": "Se fundaron en 1967 como Dallas Chaparrals, en la ABA. Se mudaron a San Antonio en 1973 y se sumaron a la NBA en 1976."
   }
 ];
 

@@ -76,6 +76,9 @@ export default function Posiciones() {
         )}
       </EstadoCarga>
 
+      <p className="section-sub">
+        <Link className="card-link" to="/playoffs">Ver el cuadro de playoffs y play-in →</Link>
+      </p>
       <ul className="legend">
         <li><span className="dot dot-directo" /> Puestos 1–6: playoffs directos</li>
         <li><span className="dot dot-playin" /> Puestos 7–10: juegan el play-in</li>

@@ -10,7 +10,10 @@ function hace(fecha) {
 }
 
 const NewsCard = ({noticia}) => {
-    const {title,description,url,source,urlToImage,publishedAt} = noticia;
+    const {title,description,url,source,urlToImage,publishedAt,lang} = noticia;
+    // Si el resumen repite el titular, no lo mostramos
+    const limpio = (t = "") => t.toLowerCase().replace(/[^a-z0-9áéíóúñü ]/gi, "").replace(/\s+/g, " ").trim();
+    const resumenUtil = description && !limpio(title).startsWith(limpio(description)) && !limpio(description).startsWith(limpio(title)) ? description : "";
     const logo = source?.name || "NBA"
   return (
     <article className='Cards'>
@@ -24,8 +27,8 @@ const NewsCard = ({noticia}) => {
           <span className="tag">{capitalize(logo)}</span>
           <time className="card-time">{hace(publishedAt)}</time>
         </div>
-        <h3>{capitalize(title)}</h3>
-        {description && <p>{capitalize(description)}</p>}
+        <h2 lang={lang}>{capitalize(title)}</h2>
+        {resumenUtil && <p lang={lang}>{capitalize(resumenUtil)}</p>}
         <a className="card-link"
           href={url}
           target='_blank'

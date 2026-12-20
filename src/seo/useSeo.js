@@ -33,7 +33,7 @@ export default function useSeo({ title, description, path = "/", jsonLd, noindex
       const s = document.createElement("script");
       s.type = "application/ld+json";
       s.id = "ld-pagina";
-      s.textContent = JSON.stringify(jsonLd);
+      s.textContent = JSON.stringify(jsonLd.length ? jsonLd : jsonLd);
       document.head.appendChild(s);
     }
   }, [title, description, path, jsonLd, noindex]);

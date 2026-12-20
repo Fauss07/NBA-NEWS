@@ -3,7 +3,9 @@ import equipos from "../data/Equipos";
 import slugify from "../utils/slug";
 import TeamLogo from "./TeamLogo";
 import NotFound from "./NotFound";
+import FavBtn from "./FavBtn";
 import useSeo from "../seo/useSeo";
+import breadcrumbs from "../seo/breadcrumbs";
 
 export default function TeamPage() {
   const { slug } = useParams();
@@ -13,14 +15,19 @@ export default function TeamPage() {
     title: `${equipo.nombre} (${equipo.sigla}): ciudad, conferencia y división`,
     description: `${equipo.nombre} de ${equipo.ciudad}: juega en la Conferencia ${equipo.conferencia}, División ${equipo.division} de la NBA. Conocé a sus rivales de división.`,
     path: `/equipos/${slug}`,
-    jsonLd: {
+    jsonLd: [breadcrumbs([
+      { nombre: "Inicio", path: "/" },
+      { nombre: "Equipos", path: "/equipos" },
+      { nombre: equipo.nombre, path: `/equipos/${slug}` }
+    ]), {
       "@context": "https://schema.org",
       "@type": "SportsTeam",
       name: equipo.nombre,
       sport: "Basketball",
+      foundingDate: String(equipo.fundacion),
       location: { "@type": "Place", name: equipo.ciudad },
       memberOf: { "@type": "SportsOrganization", name: "NBA" }
-    }
+    }]
   } : { title: "Equipo no encontrado", description: "Este equipo no existe.", path: `/equipos/${slug}`, noindex: true });
 
   if (!equipo) return <NotFound />;
@@ -36,6 +43,7 @@ export default function TeamPage() {
       <div className="team-hero team-hero-page">
         <TeamLogo equipo={equipo} className="modal-logo" alt={`Logo de ${equipo.nombre}`} />
         <h1 className="team-page-title">{equipo.nombre}</h1>
+        <FavBtn slug={slug} nombre={equipo.nombre} className="fav-hero" />
         <div className="chips">
           <span className="tag">Conferencia {equipo.conferencia}</span>
           <span className="tag">División {equipo.division}</span>
@@ -50,6 +58,15 @@ export default function TeamPage() {
         </p>
         {equipo.descripcion && <p>{equipo.descripcion}</p>}
       </section>
+
+      {equipo.historia && (
+        <section className="panel prose">
+          <h2>Historia</h2>
+          <p>{equipo.historia}</p>
+          <p>Año de fundación: {equipo.fundacion}.</p>
+          <Link className="card-link" to={`/comparar?a=${slug}`}>Comparar con otro equipo →</Link>
+        </section>
+      )}
 
       <section className="prose">
         <h2>Rivales de la División {equipo.division}</h2>

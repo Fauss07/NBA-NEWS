@@ -18,13 +18,16 @@ export default function Guias() {
           <Link key={g.slug} to={`/guia/${g.slug}`} className="Cards guia-card">
             <div className="card-body">
               <span className="tag">Guía</span>
-              <h3>{g.titulo}</h3>
+              <h2>{g.titulo}</h2>
               <p>{g.descripcion}</p>
               <span className="card-link">Leer guía <span aria-hidden="true">→</span></span>
             </div>
           </Link>
         ))}
       </div>
+      <p className="section-sub" style={{ marginTop: "1.5rem" }}>
+        ¿Buscás un término puntual? Mirá el <Link className="card-link" to="/glosario">glosario de la NBA</Link>.
+      </p>
     </>
   );
 }

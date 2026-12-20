@@ -3,6 +3,7 @@ import guias from "../data/guias";
 import NotFound from "./NotFound";
 import useSeo from "../seo/useSeo";
 import { SITE_URL } from "../seo/site";
+import breadcrumbs from "../seo/breadcrumbs";
 
 export default function GuiaPage() {
   const { slug } = useParams();
@@ -12,19 +13,23 @@ export default function GuiaPage() {
     title: guia.titulo,
     description: guia.descripcion,
     path: `/guia/${slug}`,
-    jsonLd: {
+    jsonLd: [breadcrumbs([
+      { nombre: "Inicio", path: "/" },
+      { nombre: "Guías", path: "/guia" },
+      { nombre: guia.titulo, path: `/guia/${slug}` }
+    ]), {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: guia.titulo,
       description: guia.descripcion,
       inLanguage: "es",
-      datePublished: "2026-12-15",
+      datePublished: guia.fecha || "2026-12-15",
       mainEntityOfPage: `${SITE_URL}/guia/${slug}`
-    }
+    }]
   } : { title: "Guía no encontrada", description: "Esta guía no existe.", path: `/guia/${slug}`, noindex: true });
 
   if (!guia) return <NotFound />;
-  const otras = guias.filter(g => g.slug !== slug);
+  const otras = guias.filter(g => g.slug !== slug).slice(0, 3);
 
   return (
     <article className="team-page">

@@ -390,6 +390,7 @@
   padding: 1.1rem 1.1rem 1.2rem;
 }
 
+.Cards h2,
 .Cards h3 {
   margin: 0;
   font-size: 1.1rem;
@@ -553,6 +554,7 @@
   border-color: var(--accent-ring);
   box-shadow: var(--shadow);
 }
+.team-card h2,
 .team-card h3 { margin: 0; font-size: 0.95rem; font-weight: 600; }
 
 .team-logo {
@@ -777,7 +779,7 @@
 @media (min-width: 768px) {
   .news-grid > li:first-child { grid-column: span 2; }
   .news-grid > li:first-child .card-media { aspect-ratio: 21 / 9; }
-  .news-grid > li:first-child h3 { font-size: 1.4rem; }
+  .news-grid > li:first-child h2 { font-size: 1.4rem; }
 }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .card-time { color: var(--text-mute); font-size: 0.78rem; }
@@ -890,3 +892,58 @@ a.guia-card { text-decoration: none; color: inherit; }
 .dot-directo { background: var(--success); }
 .dot-playin { background: var(--accent); }
 .dot-fuera { background: var(--text-mute); }
+
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+.footer-links a { color: var(--text-dim); text-decoration: none; }
+.footer-links a:hover { color: var(--accent); }
+.footer p { margin: 0; }
+
+/* Limitar alto visual sin cortar el texto en el HTML (Google lee el titular completo) */
+.news-grid .Cards h2 { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.news-grid .Cards p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Favoritos ---------- */
+.team-wrap { position: relative; }
+.team-wrap .team-card { height: 100%; }
+.fav-btn {
+  position: absolute; top: 0.5rem; left: 0.5rem; z-index: 3;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgba(10, 12, 17, 0.55);
+  color: var(--text-mute); transition: color 0.2s, background 0.2s, transform 0.15s;
+}
+.fav-btn:hover { color: var(--accent); background: rgba(10, 12, 17, 0.8); }
+.fav-btn:active { transform: scale(0.9); }
+.fav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.fav-btn.active { color: var(--accent); }
+.fav-btn.active svg { fill: var(--accent); }
+.fav-hero { position: static; margin: 0.25rem auto 0; background: var(--surface-3); }
+
+/* ---------- Glosario ---------- */
+.glossary { display: grid; gap: 0.75rem; margin: 0; }
+.glossary-item { padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.glossary dt { margin: 0 0 0.25rem; color: var(--accent); font-weight: 700; }
+.glossary dd { margin: 0; color: var(--text-dim); }
+
+/* ---------- Comparador ---------- */
+.cmp-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+.cmp-col { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--team, var(--accent)); border-radius: var(--radius-lg); }
+.cmp-logo { width: 100%; height: 80px; object-fit: contain; }
+.cmp-col .logo-fallback { width: 80px; height: 80px; }
+.cmp-select { width: 100%; }
+.cmp-select .field { height: 42px; }
+.cmp-table td:first-child, .cmp-table th:first-child { text-align: left; color: var(--text-dim); }
+.cmp-table td:nth-child(2), .cmp-table th:nth-child(2) { text-align: center; }
+.cmp-table .mejor { color: var(--accent); font-weight: 800; }
+
+/* ---------- Cuadro de playoffs ---------- */
+.bk-h { margin: 1.5rem 0 0.75rem; font-size: 1.1rem; }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.bk-match { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.bk-title { color: var(--text-mute); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bk-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem; background: var(--surface-2); border-radius: var(--radius-sm); }
+.bk-seed { width: 1.4rem; color: var(--accent); font-weight: 800; text-align: center; }
+.bk-logo { width: 24px; height: 24px; object-fit: contain; }
+.bk-row .logo-fallback { width: 24px; height: 24px; font-size: 0.5rem; border-width: 1px; margin: 0; }
+.bk-name { flex: 1; font-weight: 600; }
+.bk-rec { color: var(--text-dim); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.bk-wait { color: var(--text-mute); font-style: italic; }

@@ -5,6 +5,8 @@ import useSeo from "../seo/useSeo";
 import EstadoCarga from "./EstadoCarga";
 import TeamLogo from "./TeamLogo";
 import { getPartidos } from "../services/espn";
+import { useFavoritos } from "../context/Favoritos";
+import { mencionaFavorito } from "../utils/favoritos";
 
 const mismoDia = (a, b) => a.toDateString() === b.toDateString();
 
@@ -28,6 +30,11 @@ export default function Scores() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(false);
   const [abierto, setAbierto] = useState(null);
+  const { favoritos } = useFavoritos();
+  const [soloFav, setSoloFav] = useState(false);
+  const visibles = soloFav
+    ? partidos.filter(p => mencionaFavorito(`${p.local.nombre} ${p.visitante.nombre}`, favoritos))
+    : partidos;
 
   const cargar = () => {
     setCargando(true);
@@ -61,12 +68,19 @@ export default function Scores() {
         <button type="button" className="icon-btn" aria-label="Día siguiente" onClick={() => mover(1)}>›</button>
       </div>
 
+      {favoritos.length > 0 && (
+        <div className="filters">
+          <button type="button" className={`chip ${soloFav ? "active" : ""}`} aria-pressed={soloFav} onClick={() => setSoloFav(!soloFav)}>
+            Solo mis equipos
+          </button>
+        </div>
+      )}
       <EstadoCarga cargando={cargando} error={error} onReintentar={cargar} alto={150}>
         <div className="scores-grid">
-          {partidos.length === 0 && (
+          {visibles.length === 0 && (
             <div className="empty-state"><strong>No hay partidos este día</strong>Probá con otra fecha.</div>
           )}
-          {partidos.map((p) => {
+          {visibles.map((p) => {
             const jugado = p.estado !== "pre";
             return (
               <button type="button" key={p.id} className="score-card" onClick={() => setAbierto(p)}>

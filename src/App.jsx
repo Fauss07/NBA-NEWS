@@ -12,6 +12,12 @@ import TeamPage from './components/TeamPage';
 import Posiciones from './components/Posiciones';
 import Guias from './components/Guias';
 import GuiaPage from './components/GuiaPage';
+import QuienesSomos from './components/QuienesSomos';
+import Contacto from './components/Contacto';
+import Privacidad from './components/Privacidad';
+import Glosario from './components/Glosario';
+import Comparador from './components/Comparador';
+import Playoffs from './components/Playoffs';
 import NotFound from './components/NotFound';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from "framer-motion";
@@ -51,6 +57,12 @@ function App() {
               <Route path="/guia" element={<Guias />} />
               <Route path="/guia/:slug" element={<GuiaPage />} />
               <Route path="/equipo-ideal" element={<EquipoIdeal />} />
+              <Route path="/quienes-somos" element={<QuienesSomos />} />
+              <Route path="/contacto" element={<Contacto />} />
+              <Route path="/privacidad" element={<Privacidad />} />
+              <Route path="/glosario" element={<Glosario />} />
+              <Route path="/comparar" element={<Comparador />} />
+              <Route path="/playoffs" element={<Playoffs />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>

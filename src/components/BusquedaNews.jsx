@@ -4,6 +4,8 @@ import SectionHeader from "./SectionHeader";
 import useSeo from "../seo/useSeo";
 import NewsList from "./NewsList";
 import EstadoCarga from "./EstadoCarga";
+import { useFavoritos } from "../context/Favoritos";
+import { mencionaFavorito } from "../utils/favoritos";
 import { getNoticias } from "../services/espn";
 import { guardarEnLocal, obtenerDeLocal } from "../utils/localStorage";
 import { mostrarMensaje } from "../utils/alerts";
@@ -56,8 +58,12 @@ export default function BusquedaNoticias() {
     guardarEnLocal("historial", JSON.stringify([]));
   };
 
+  const { favoritos } = useFavoritos();
+  const [soloFav, setSoloFav] = useState(false);
+
   const noticiasFiltradas = noticias.filter((n) =>
-    n.title.toLowerCase().includes(busqueda.toLowerCase())
+    n.title.toLowerCase().includes(busqueda.toLowerCase()) &&
+    (!soloFav || mencionaFavorito(`${n.title} ${n.description}`, favoritos))
   );
 
   return (
@@ -71,6 +77,13 @@ export default function BusquedaNoticias() {
         onNuevaBusqueda={agregarABusquedas}
         onLimpiarHistorial={limpiarHistorial}
       />
+      {favoritos.length > 0 && (
+        <div className="filters">
+          <button type="button" className={`chip ${soloFav ? "active" : ""}`} aria-pressed={soloFav} onClick={() => setSoloFav(!soloFav)}>
+            Solo mis equipos
+          </button>
+        </div>
+      )}
       <EstadoCarga cargando={cargando} error={error} onReintentar={cargar} alto={300}>
         <NewsList noticias={noticiasFiltradas} />
       </EstadoCarga>

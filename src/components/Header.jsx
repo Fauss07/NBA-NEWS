@@ -15,7 +15,7 @@ const Header = () => (
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      <img src="/icons/logo.png" alt="" className="brand-logo" width="56" height="56" />
+      <img src="/icons/logo.webp" alt="" className="brand-logo" width="56" height="56" />
       <div className="brand-text">
         <p className="brand-name">NBA <span>NEWS</span></p>
         <p className="brand-date">{hoy}</p>
