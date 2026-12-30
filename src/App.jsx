@@ -18,6 +18,8 @@ import Privacidad from './components/Privacidad';
 import Glosario from './components/Glosario';
 import Comparador from './components/Comparador';
 import Playoffs from './components/Playoffs';
+import Hoy from './components/Hoy';
+import Lideres from './components/Lideres';
 import NotFound from './components/NotFound';
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from "framer-motion";
@@ -63,6 +65,8 @@ function App() {
               <Route path="/glosario" element={<Glosario />} />
               <Route path="/comparar" element={<Comparador />} />
               <Route path="/playoffs" element={<Playoffs />} />
+              <Route path="/hoy" element={<Hoy />} />
+              <Route path="/lideres" element={<Lideres />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </motion.div>

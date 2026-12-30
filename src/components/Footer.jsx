@@ -6,6 +6,8 @@ const Footer = () => {
       <nav className="footer-links" aria-label="Información del sitio">
         <Link to="/quienes-somos">Quiénes somos</Link>
         <Link to="/guia">Guías</Link>
+        <Link to="/hoy">Resumen del día</Link>
+        <Link to="/lideres">Líderes</Link>
         <Link to="/glosario">Glosario</Link>
         <Link to="/playoffs">Playoffs</Link>
         <Link to="/comparar">Comparador</Link>

@@ -1,15 +1,30 @@
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import equipos from "../data/Equipos";
 import slugify from "../utils/slug";
 import TeamLogo from "./TeamLogo";
 import NotFound from "./NotFound";
 import FavBtn from "./FavBtn";
+import ShareBar from "./ShareBar";
+import NewsCard from "./NewsCard";
+import { getNoticias } from "../services/espn";
+import { mencionaFavorito } from "../utils/favoritos";
 import useSeo from "../seo/useSeo";
 import breadcrumbs from "../seo/breadcrumbs";
 
 export default function TeamPage() {
   const { slug } = useParams();
   const equipo = equipos.find(e => slugify(e.nombre) === slug);
+
+  // Noticias recientes que mencionan al equipo (se actualizan solas)
+  const [noticias, setNoticias] = useState(null);
+  useEffect(() => {
+    setNoticias(null);
+    if (!equipo) return;
+    getNoticias()
+      .then(lista => setNoticias(lista.filter(n => mencionaFavorito(`${n.title} ${n.description}`, [slug])).slice(0, 6)))
+      .catch(() => setNoticias([]));
+  }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useSeo(equipo ? {
     title: `${equipo.nombre} (${equipo.sigla}): ciudad, conferencia y división`,
@@ -50,6 +65,8 @@ export default function TeamPage() {
         </div>
       </div>
 
+      <ShareBar titulo={equipo.nombre} path={`/equipos/${slug}`} />
+
       <section className="panel prose">
         <h2>Sobre los {equipo.nombre}</h2>
         <p>
@@ -67,6 +84,19 @@ export default function TeamPage() {
           <Link className="card-link" to={`/comparar?a=${slug}`}>Comparar con otro equipo →</Link>
         </section>
       )}
+
+      <section className="prose">
+        <h2>Últimas noticias de {equipo.nombre}</h2>
+        {noticias === null ? (
+          <div className="skeleton" style={{ height: 120 }} />
+        ) : noticias.length === 0 ? (
+          <p>No hay noticias recientes sobre este equipo ahora. Mirá <Link className="card-link" to="/">todas las noticias de la NBA →</Link></p>
+        ) : (
+          <ul className="news-grid compact">
+            {noticias.map(n => <li key={n.url}><NewsCard noticia={n} /></li>)}
+          </ul>
+        )}
+      </section>
 
       <section className="prose">
         <h2>Rivales de la División {equipo.division}</h2>

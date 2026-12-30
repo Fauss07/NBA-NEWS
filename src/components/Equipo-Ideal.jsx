@@ -4,6 +4,7 @@ import { esSoloLetras } from "../utils/validaciones";
 import { mostrarMensaje } from "../utils/alerts"; 
 import Modal from "./Modal";
 import SectionHeader from "./SectionHeader";
+import { crearImagenEquipo, compartirOdescargar } from "../utils/imagenEquipo";
 import useSeo from "../seo/useSeo";
 import JugadorItem from "./JugadorItem";
 import FormJugador from "./FormJugador";
@@ -117,6 +118,17 @@ export default function EquipoIdeal() {
         onSubmit={editando !== null ? guardarEdicion : agregarJugador}
         editando={editando}
       />
+      {jugadores.length > 0 && (
+        <div className="share-bar">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={async () => compartirOdescargar(await crearImagenEquipo(jugadores))}
+          >
+            Compartir imagen de mi equipo
+          </button>
+        </div>
+      )}
       {jugadores.length === 0 ? (
         <div className="empty-state">
           <strong>Todavía no armaste tu equipo</strong>

@@ -3,6 +3,7 @@ import SearchBar from "./SearchBar";
 import SectionHeader from "./SectionHeader";
 import useSeo from "../seo/useSeo";
 import NewsList from "./NewsList";
+import { Link } from "react-router-dom";
 import EstadoCarga from "./EstadoCarga";
 import { useFavoritos } from "../context/Favoritos";
 import { mencionaFavorito } from "../utils/favoritos";
@@ -69,6 +70,11 @@ export default function BusquedaNoticias() {
   return (
     <>
       <SectionHeader title="Noticias" subtitle="Lo último de la NBA" />
+      <nav className="filters" aria-label="Atajos">
+        <Link className="chip" to="/hoy">Resumen del día</Link>
+        <Link className="chip" to="/lideres">Líderes</Link>
+        <Link className="chip" to="/playoffs">Playoffs</Link>
+      </nav>
       <SearchBar
         busqueda={busqueda}
         setBusqueda={setBusqueda}

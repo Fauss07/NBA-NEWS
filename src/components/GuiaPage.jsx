@@ -4,6 +4,7 @@ import NotFound from "./NotFound";
 import useSeo from "../seo/useSeo";
 import { SITE_URL } from "../seo/site";
 import breadcrumbs from "../seo/breadcrumbs";
+import ShareBar from "./ShareBar";
 
 export default function GuiaPage() {
   const { slug } = useParams();
@@ -38,6 +39,8 @@ export default function GuiaPage() {
       </nav>
       <h1 className="team-page-title" style={{ textAlign: "left" }}>{guia.titulo}</h1>
       <p className="section-sub" style={{ margin: "0.5rem 0 1.5rem" }}>{guia.intro}</p>
+
+      <ShareBar titulo={guia.titulo} path={`/guia/${slug}`} />
 
       {guia.secciones.map(sec => (
         <section key={sec.h} className="prose">
